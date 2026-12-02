@@ -1,7 +1,11 @@
 import {useEffect,useMemo,useState} from 'react';
 import {Activity,AlertTriangle,BarChart3,CalendarClock,CheckCircle2,ClipboardCheck,Command,FileText,LayoutDashboard,LogOut,Plus,Search,Settings,ShieldCheck,Stethoscope,Wrench, X, Menu} from 'lucide-react';
 
-const API='http://127.0.0.1:8000/api';
+const API_BASE_URL = (
+  import.meta.env.VITE_API_URL || "http://127.0.0.1:8000"
+).replace(/\/+$/, "");
+
+const API = `${API_BASE_URL}/api`;
 type Equipment={id:number;asset_code:string;name:string;category:string;manufacturer:string;model:string;department:string;location:string;status:string;risk_level:string;next_pm_date:string|null;next_calibration_date:string|null};
 type WorkOrder={id:number;title:string;description:string;priority:string;status:string;created_at:string;equipment_id:number|null};
 const demoEquipment:Equipment[]=[
